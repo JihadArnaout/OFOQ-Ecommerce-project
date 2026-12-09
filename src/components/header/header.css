@@ -112,6 +112,12 @@
     flex-direction: column;
     max-height: 400px;
     overflow-y: auto;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transition: clip-path 0.3s ease-in-out;
+}
+
+.btm-header .category_nav .category_nav_list.active{
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .btm-header .category_nav .category_nav_list a{
@@ -147,6 +153,7 @@
 
 .btm-header .nav_links{
     display: flex;
+    height: 100%;
 }
 
 .btm-header .nav_links li{
@@ -154,6 +161,10 @@
     display: flex;
     align-items: center;
     padding: 0 25px;
+}
+
+.btm-header .nav_links li.active{
+    background: #0079ca;
 }
 
 .btm-header .nav_links li a{

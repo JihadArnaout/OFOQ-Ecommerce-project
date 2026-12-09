@@ -19,13 +19,16 @@ function BtmHeader() {
     const location = useLocation()
     const [categories, setCategories] = useState([])
 
+    const [isCategoryOpen, setIsCategoryOpen] = useState(false)
+
+
     useEffect( () => {
         fetch('https://dummyjson.com/products/categories')
         .then(res => res.json())
         .then((data) => setCategories(data))
     },[])
 
-    console.log(categories)
+    console.log(isCategoryOpen)
 
   return (
     <div className='btm-header'>
@@ -34,17 +37,17 @@ function BtmHeader() {
         <div className='container'>
             <nav className='nav'>
                 
-
+                
                 <div className='category_nav'>
-                    <div className="category_btn">
+                    <div className="category_btn" onClick={() => setIsCategoryOpen(!isCategoryOpen)}>
                         <IoMenu />
                         <p>Browse Category</p>
                         <MdArrowDropDown />
                     </div>
 
-                    <div className="category_nav_list">
+                    <div className={`category_nav_list ${isCategoryOpen ? 'active' : ''}`}>
                         {categories.map((category) => (
-                            <Link to={category.slug}> {category.name} </Link>
+                            <Link key={category.slug} to={category.slug}> {category.name} </Link>
                         ))}
                     </div>
                 </div>
@@ -53,7 +56,7 @@ function BtmHeader() {
                     
                     {NavLinks.map((item) => (
 
-                        <li className={location.pathname === item.path  ? 'active' : ''}> <Link to={item.path}>{item.title}</Link> </li>
+                        <li key={item.path} className={location.pathname === item.path  ? 'active' : ''}> <Link to={item.path}>{item.title}</Link> </li>
 
                     ))}
                 </div>
