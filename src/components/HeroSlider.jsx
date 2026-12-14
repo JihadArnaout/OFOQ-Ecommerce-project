@@ -1,4 +1,3 @@
-import React, { useRef, useState } from 'react';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Link } from 'react-router-dom'
@@ -8,8 +7,9 @@ import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
+import 'swiper/css/effect-creative';
 
-import { Autoplay, EffectFade, Navigation, Pagination } from 'swiper/modules';
+import { Autoplay, EffectCreative, Pagination } from 'swiper/modules';
 
 function HeroSlider() {
     return (
@@ -19,8 +19,9 @@ function HeroSlider() {
                 <div className="container">
                     <Swiper
                         loop={true}
+                        grabCursor
                         spaceBetween={30}
-                        effect={'fade'}
+                        effect={'creative'}
                         navigation={true}
                         pagination={{
                             clickable: true,
@@ -29,7 +30,16 @@ function HeroSlider() {
                             delay: 2500,
                             disableOnInteraction: false,
                         }}
-                        modules={[Autoplay, EffectFade, Pagination]}
+                        creativeEffect={{
+                            prev: {
+                                shadow: true,
+                                translate: [0, 0, -400],
+                            },
+                            next: {
+                                translate: ['100%', 0, 0],
+                            },
+                        }}
+                        modules={[Autoplay, EffectCreative, Pagination]}
                         className="mySwiper"
                     >
                         <SwiperSlide>
@@ -45,7 +55,7 @@ function HeroSlider() {
                         <SwiperSlide>
                             <div className="content">
                                 <h4>Introducing the new</h4>
-                                <h3>Cylindrical baffle <br />    360 Controller</h3>
+                                <h3>Cylindrical baffle <br />    9871 Controller</h3>
                                 <p>Windows Xp/10/7/8 Ps3, Tv Box</p>
                                 <Link to="/" className="btn"> Shop Now </Link>
                             </div>
@@ -55,7 +65,7 @@ function HeroSlider() {
                         <SwiperSlide>
                             <div className="content">
                                 <h4>Introducing the new</h4>
-                                <h3>IBod <br />    360 Controller</h3>
+                                <h3>IBod <br />    234 Controller</h3>
                                 <p>Windows Xp/10/7/8 Ps3, Tv Box</p>
                                 <Link to="/" className="btn"> Shop Now </Link>
                             </div>
@@ -72,3 +82,4 @@ function HeroSlider() {
 }
 
 export default HeroSlider
+

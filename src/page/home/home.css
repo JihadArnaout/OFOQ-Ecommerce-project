@@ -2,6 +2,8 @@
     position: relative;
     margin-bottom: 80px;
     padding-top: 20px;
+    padding-left: 12vw;
+    padding-right: 12vw;
 }
 
 .swiper-slide .content{
